@@ -11,6 +11,7 @@ This is a top page of Wiki about [plsense](https://github.com/aki2o/plsense).
 * [[For using file refers project library|Library]]
 * [[Resouce consumption|Resource]]
 * [[Typeinference specification|TypeInference]]
+* [[Architecture|Architecture]]
 * [[Usage of the plsense command|Usage]]
 * [[Scalability|Scalability]]
 

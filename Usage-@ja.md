@@ -1,155 +1,206 @@
-使い方
-======
+plsenseの使い方について
 
-本モジュールのインストールにより、提供されるplsenseコマンドを通して、サーバとやり取りします。  
-plsenseコマンドが備えているサブコマンドについて、以下に記します。  
 
-本モジュールは、EmacsやVimなどの高機能エディタから利用されることを前提に設計しているため、
-エンドユーザが通常意識する必要はありません。
+## 実行方法
 
 plsenseコマンドには、都度実行を完了する方法と、対話的に実行する方法があります。
 
-    # plsense help assist
-    Do assist for given Code.
+```
+$ plsense help assist
+Do assist for given Code.
 
-    Assist is a optimized completion.
-    ...
+Assist is a optimized completion.
+...
 
-    # plsense -i
-    > help assist
-    Do assist for given Code.
-    
-    Assist is a optimized completion.
-    ...
-    
-    > exit
-    # 
+$ plsense -i
+> help assist
+Do assist for given Code.
 
-### help コマンド名
+Assist is a optimized completion.
+...
+
+> exit
+$ 
+```
+
+## 基本の流れ
+
+plsense単体で動作させる基本的な流れは以下のようになります。  
+エディタから使う場合、ユーザの操作に合わせた適切なタイミングで、これらを実行することになります。  
+
+### サーバを起動する
+
+plsenseは、バックグラウンドでサーバプロセスが動作し、実質的な処理は全てサーバプロセスが担います。  
+plsenseコマンドは、サーバプロセスにリクエストしたりレスポンスを取得するクライアントです。  
+[serverstart](#svstart)でサーバを起動します。  
+
+### ファイルを開く
+
+補完/ヘルプ情報を取得したいファイルを開きます。  
+ここでいう"開く"とは、[open](#open)を実行することを指します。  
+すると、まだ解析されていないファイルの場合は解析処理がバックグラウンドで始まります。  
+
+### 位置を指定する
+
+サーバに補完/ヘルプ情報を要求する際、どこに対して最適化された情報が欲しいのかを指定しておく必要があります。  
+つまり、ユーザがどこにポイントしているかという情報です。  
+それは以下を実行して指定します。  
+
+* ファイルパス ... [onfile](#onfile)
+* パッケージ名 ... [onmod](#onmod)
+* 関数名 ... [onsub](#onsub)
+
+※ ファイルパスは[open](#open)の実行によって、更新されます。  
+※ 関数の中にいない時は、何も指定せず実行します。  
+
+### 情報を取得する
+
+以下を実行してサーバから補完/ヘルプ情報を取得します。  
+
+* コード補完 ... [assist](#assist)
+* ヘルプ ... [modhelp](#mhelp)/[subhelp](#fhelp)/[varhelp](#vhelp)/[codehelp](#chelp)/[assisthelp](#ahelp)
+* メソッド情報 ... [subinfo](#subinfo)
+
+※ 与えるPerlコードは完全/不完全を問いません。実際のファイルに記述されているかどうかも問いません。
+
+### ファイルを更新する
+
+ファイルが更新されたら、それをサーバにも伝える必要があります。  
+それには、以下の方法があります。  
+
+* 実際のファイルが更新されたら、[update](#update)を実行する。
+* 実際のファイルはまだ更新されていない場合、[codeadd](#codeadd)を実行する。
+
+
+## その他目的別操作方法一覧
+
+
+
+
+***
+
+
+### <a name="help"> help コマンド名
 
 サブコマンドのヘルプを表示します。
 
-### svstart/serverstart
+### <a name="svstart"> svstart/serverstart
 
 サーバプロセスを開始します。
 
-### svstop/serverstop
+### <a name="svstop"> svstop/serverstop
 
 サーバプロセスを停止します。
 
-### svstat/serverstatus
+### <a name="svstat"> svstat/serverstatus
 
 サーバプロセスの状態を表示します。
 
-### refresh
+### <a name="refresh"> refresh
 
 起動中に蓄積された不要なキャッシュなどを消去し、サーバプロセスをリフレッシュします。
 
-### o/open モジュール名/ファイルパス
+### <a name="open"> o/open モジュール名/ファイルパス
 
 指定されたモジュール/ファイルが未解析の場合、解析を開始します。  
 解析は未解析のモジュールに対して、再帰的に実施されます。
 
-### u/update モジュール名/ファイルパス
+### <a name="update"> u/update モジュール名/ファイルパス
 
 指定されたモジュール/ファイルが解析済みでも、解析を開始します。  
 解析は未解析のモジュールに対して、再帰的に実施されます。
 
-### remove モジュール名/ファイルパス
+### <a name="remove"> remove モジュール名/ファイルパス
 
 指定されたモジュール/ファイルの解析結果を削除します。
 
-### removeall
+### <a name="removeall"> removeall
 
 全ての解析結果を削除します。
 
-### ready モジュール名/ファイルパス
+### <a name="ready"> ready モジュール名/ファイルパス
 
 指定されたモジュール/ファイルが解析済みであるかどうかを表示します。  
 引数が指定されない場合、解析済みのモジュールを表示します。
 
-### ps
+### <a name="ps"> ps
 
 サーバプロセスから起動され、実行中のタスクプロセスを表示します。
 
-### queue
+### <a name="queue"> queue
 
 サーバプロセス上の実行待ちのタスクを表示します。
 
-### mhelp/modhelp モジュール名
+### <a name="mhelp"> mhelp/modhelp モジュール名
 
 モジュールのヘルプを表示します。
 
-### fhelp/subhelp メソッド名 モジュール名
+### <a name="fhelp"> fhelp/subhelp メソッド名 モジュール名
 
 メソッドのヘルプを表示します。モジュールに属す場合は、モジュール名が必要です。
 
-### vhelp/varhelp 変数名 モジュール名
+### <a name="vhelp"> vhelp/varhelp 変数名 モジュール名
 
 変数のヘルプを表示します。モジュールに属す場合は、モジュール名が必要です。
 
-### chelp/codehelp Perlコード
+### <a name="chelp"> chelp/codehelp Perlコード
 
 与えられたコードから特定されるコンテキストについてのヘルプを表示します。
 
-### ahelp/assisthelp 候補
+### <a name="ahelp"> ahelp/assisthelp 候補
 
 最後に実行したassistの結果の補完候補についてのヘルプを表示します。
 
-### a/assist Perlコード
+### <a name="assist"> a/assist Perlコード
 
 与えられたコードに続くことが可能な候補を表示します。
 
-### subinfo Perlコード
+### <a name="subinfo"> subinfo Perlコード
 
 与えられたコードから特定されるメソッドについての情報を表示します。
 
-### onfile ファイルパス
+### <a name="onfile"> onfile ファイルパス
 
 ファイルパスを現在のロケーションに設定します。
 
-### onmod モジュール名
+### <a name="onmod"> onmod モジュール名
 
 モジュールを現在のロケーションに設定します。
 
-### onsub メソッド名
+### <a name="onsub"> onsub メソッド名
 
 メソッドを現在のロケーションに設定します。
 
-### loc/location
+### <a name="loc"> loc/location
 
 現在のロケーションを表示します。  
 ロケーションは、Perlコードを与えるコマンドにおいて、その実行結果に影響します。
 
-### c/codeadd Perlコード
+### <a name="codeadd"> c/codeadd Perlコード
 
 与えられたコードを現在のロケーションに追加します。  
 解析の再実行は、ファイルが更新された場合に必要になりますが、そのコストは軽くないため、
 ファイルを保存するまでのコード変更による解析結果の変動をリアルタイムに取り込むためのコマンドです。
 
-### config
+### <a name="conf"> config
 
 設定ファイルを更新します。
 
-### debugmod モジュール名/ファイルパス
+### <a name="dmod"> debugmod モジュール名/ファイルパス
 
 モジュール/ファイルに関する解析結果を表示します。
 
-### debugsubst 正規表現
+### <a name="dsubst"> debugsubst 正規表現
 
 解析で得られた代入情報の内、正規表現にマッチするものを表示します。
 
-### debugrt 正規表現
+### <a name="drt"> debugrt 正規表現
 
 解析で得られたルーティングの内、正規表現にマッチするものを表示します。  
 ルーティングについては、以下を参照して下さい。
 
-https://github.com/aki2o/plsense/blob/master/DevelopmentGuide-ja.md
-
-### debuglex Perlコード
+### <a name="dlex"> debuglex Perlコード
 
 与えられたコードから得られるPPIドキュメントを表示します。  
 PPIドキュメントについては、以下を参照して下さい。
-
-https://github.com/aki2o/plsense/blob/master/DevelopmentGuide-ja.md
 
