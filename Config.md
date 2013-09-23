@@ -20,23 +20,40 @@ The following item has an effect on action of PlSense.
 \* About `loglevel`, see [Log::Handler](http://search.cpan.org/~bloonix/Log-Handler-0.79/lib/Log/Handler.pm).  
 
 
-## Method
+## Setting Method
 
+The above item is enabled by the following way.  
 
+* Command line argument
+* Config file
 
+\* Command line argument is prior than config file.  
 
-The way for using the above item is that give a command line argument to PlSense like `plsense --cachedir=...`.  
-Alternatively, it's OK by putting the file that named '.plsense' in user home directory.
+### Command line argument
 
-    # cat ~/.plsense
-    cachedir=/home/user1/.plsense.d
-    logfile=/tmp/plsense.log
-    loglevel=info
-    maxtasks=20
-    port1=33333
-    port2=33334
-    port3=33335
+The example is the following.
 
-**Note:** The file can be maked when you execute `plsense`.  
-**Note:** The way by giving a command line argument is prior than by the file.  
+```
+$ plsense --cachedir=~/.plsense.d
+```
+
+\* Getopt::Long is used. About detail, see [Getopt::Long](http://search.cpan.org/~jv/Getopt-Long-2.41/lib/Getopt/Long.pm).  
+
+### Config file
+
+Put the file that named '.plsense' in user home directory.  
+
+```
+$ cat ~/.plsense
+cachedir=/home/user1/.plsense.d
+logfile=/tmp/plsense.log
+loglevel=info
+maxtasks=20
+port1=33333
+port2=33334
+port3=33335
+$ 
+```
+
+\* The file can be maked when you execute `plsense`.  
 
