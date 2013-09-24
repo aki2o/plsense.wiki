@@ -3,7 +3,7 @@ plsenseの使い方について
 
 ## 実行方法
 
-plsenseコマンドには、都度実行を完了する方法と、対話的に実行する方法があります。
+#### 都度実行を完了する
 
 ```
 $ plsense help assist
@@ -12,6 +12,11 @@ Do assist for given Code.
 Assist is a optimized completion.
 ...
 
+$
+```
+#### 対話的に実行する
+
+```
 $ plsense -i
 > help assist
 Do assist for given Code.
@@ -22,6 +27,7 @@ Assist is a optimized completion.
 > exit
 $ 
 ```
+
 
 ## 基本の流れ
 
@@ -216,7 +222,7 @@ plsenseコマンドは、サーバプロセスにリクエストしたりレス�
 ### <a name="conf"> config
 
 設定ファイルを更新します。  
-logfile/loglevelを設定する場合は、直接ファイルを編集して下さい。  
+`logfile`/`loglevel`を設定する場合は、直接ファイルを編集して下さい。  
 
 ### <a name="dmod"> debugmod モジュール名/ファイルパス
 
