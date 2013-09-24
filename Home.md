@@ -10,7 +10,7 @@ This is a top page of Wiki about [plsense](https://github.com/aki2o/plsense).
 * [[Genaral configuration|Config]]
 * [[For using file refers project library|Library]]
 * [[Resouce consumption|Resource]]
-* [[Typeinference specification|TypeInference]]
+* [[Type inference specification|TypeInference]]
 * [[Architecture|Architecture]]
 * [[Usage of the plsense command|Usage]]
 * [[Scalability|Scalability]]
