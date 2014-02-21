@@ -59,11 +59,12 @@ _Location_ is set by the following command.
 
 ### 4. Get completion/help
 
-Get completion/help by the following command.  
+Get completion/help/information by the following command.  
 
 * Completion ... [assist](#assist)
 * Help ... [modhelp](#mhelp) / [subhelp](#fhelp) / [varhelp](#vhelp) / [codehelp](#chelp) / [assisthelp](#ahelp)
-* Information of sub ... [subinfo](#subinfo)
+* Signature of sub ... [subinfo](#subinfo)
+* Structure of module ... [explore](#explore)
 
 \* It's no problem whether the given code is complete and exists in the file.  
 
@@ -85,7 +86,7 @@ There are the following way.
 * Delete the result of analyzing ... [remove](#remove) / [removeall](#removeall)
 * Change configuration ... [config](#conf)
 * Refresh server process ... [refresh](#refresh)
-* Do debug ... [debugmod](#dmod) / [debugsubst](#dsubst) / [debugrt](#drt) / [debuglex](#dlex)
+* Do debug ... [debugmod](#dmod) / [debugsubst](#dsubst) / [debugrt](#drt) / [debuglex](#dlex) / [loglevel](#loglevel)
 
 ***
 
@@ -190,7 +191,12 @@ Show candidates which can complete the given _perl-code_.
 
 ### <a name="subinfo"> subinfo _perl-code_
 
-Show help of sub which is identified from the given _perl-code_.
+Show the signature of sub which is identified from the given _perl-code_.
+
+### <a name="explore"> explore _regexp_
+
+Show the structure of module which is matched by the given _regexp_.  
+If _regexp_ is not given, show the structure of all module.
 
 ### <a name="onfile"> onfile _file_
 
@@ -238,4 +244,16 @@ Show the routing information which matches _regexp_.
 
 Show the PPI document which is gotten from given _perl-code_.
 
+### <a name="loglevel"> loglevel _level_ _server_
+
+Set the level of logging on _server_ process to _level_.  
+About the value for _level_, see [Log::Handler](http://search.cpan.org/~bloonix/Log-Handler-0.79/lib/Log/Handler.pm).  
+The value for _server_ is one of the following.  
+
+* main ... Main Server only
+* work ... Work Server only
+* resolve ... Resolve Server only
+* all ... all server
+
+If _server_ is not given, the target is client process, which is plsense command.
 

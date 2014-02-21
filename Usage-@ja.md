@@ -65,7 +65,8 @@ plsenseコマンドは、サーバプロセスにリクエストしたりレス�
 
 * コード補完 ... [assist](#assist)
 * ヘルプ ... [modhelp](#mhelp) / [subhelp](#fhelp) / [varhelp](#vhelp) / [codehelp](#chelp) / [assisthelp](#ahelp)
-* メソッド情報 ... [subinfo](#subinfo)
+* メソッドシグネチャ ... [subinfo](#subinfo)
+* パッケージ構造 ... [explore](#explore)
 
 ※ 与えるPerlコードは完全/不完全を問いません。実際のファイルに記述されているかどうかも問いません。
 
@@ -87,7 +88,7 @@ plsenseコマンドは、サーバプロセスにリクエストしたりレス�
 * 解析結果を削除する ... [remove](#remove) / [removeall](#removeall)
 * 動作設定を変更する ... [config](#conf)
 * サーバをリフレッシュする ... [refresh](#refresh)
-* デバッグする ... [debugmod](#dmod) / [debugsubst](#dsubst) / [debugrt](#drt) / [debuglex](#dlex)
+* デバッグする ... [debugmod](#dmod) / [debugsubst](#dsubst) / [debugrt](#drt) / [debuglex](#dlex) / [loglevel](#loglevel)
 
 ***
 
@@ -194,6 +195,11 @@ plsenseコマンドは、サーバプロセスにリクエストしたりレス�
 
 与えられたコードから特定されるメソッドについての情報を表示します。
 
+### <a name="explore"> explore 正規表現
+
+与えられた正規表現にマッチするパッケージの構造を表示します。  
+未指定の場合は、全パッケージの構造を表示します。
+
 ### <a name="onfile"> onfile ファイルパス
 
 ファイルパスを現在のロケーションに設定します。
@@ -239,4 +245,17 @@ plsenseコマンドは、サーバプロセスにリクエストしたりレス�
 ### <a name="dlex"> debuglex Perlコード
 
 与えられたコードから得られるPPIドキュメントを表示します。  
+
+### <a name="loglevel"> loglevel レベル 対象サーバ
+
+対象サーバのログ出力を指定されたレベルに変更します。  
+レベルに指定できる値については、[Log::Handler](http://search.cpan.org/~bloonix/Log-Handler-0.79/lib/Log/Handler.pm)のヘルプを参照して下さい。  
+対象サーバに指定できる値は以下のどれかです。  
+
+* main ... Main Server のみ
+* work ... Work Server のみ
+* resolve ... Resolve Server のみ
+* all ... 全サーバ
+
+未指定の場合は、クライアントプロセス(plsenseコマンドのプロセス)が対象になります。
 
