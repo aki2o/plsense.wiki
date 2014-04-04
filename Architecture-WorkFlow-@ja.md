@@ -1,4 +1,4 @@
 全体のワークフローについて
 
-[[/images/WorkFlow.png]]
+[[images/WorkFlow.png]]
 
