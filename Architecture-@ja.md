@@ -1,6 +1,5 @@
 plsenseのアーキテクチャについて
 
-執筆中...
 
-
+* [[ワークフロー|Architecture/WorkFlow-@ja]]
 
