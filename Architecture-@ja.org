@@ -3,8 +3,6 @@
 plsenseのアーキテクチャについて
 
 
-- [[github-wiki:Architecture-WorkFlow-@ja.md][ワークフロー]]
+- [[ワークフロー|Architecture-WorkFlow-@ja]]
 - hoge
-
-
 
