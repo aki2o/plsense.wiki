@@ -1,0 +1,12 @@
+#+OPTIONS: toc:nil
+
+plsenseの拡張性について  
+
+plsenseには、 [[http://search.cpan.org/~simonw/Module-Pluggable-4.8/lib/Module/Pluggable.pm][Module::Pluggable]] が使用されており、以下の処理を拡張することができます。  
+
+- [[*PPI::Documentの解析]]
+
+
+* PPI::Documentの解析
+
+
