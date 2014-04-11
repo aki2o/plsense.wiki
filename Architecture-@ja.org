@@ -3,6 +3,8 @@
 plsenseのアーキテクチャについて
 
 
-- [[ワークフロー|Architecture-WorkFlow-@ja]]
-- hoge
+- [[%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC|Architecture-WorkFlow-@ja][ワークフロー|Architecture-WorkFlow-@ja]]
+- [[モジュールのビルド|Architecture-Build-@ja]]
+- [[ワーカープロセスの管理|Architecture-Task-@ja]]
+
 
