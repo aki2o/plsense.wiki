@@ -10,7 +10,7 @@
 
     主には、以下のような代入式で得られる、あるデータ領域への値の格納を示す情報です。  
 
-    #+BEGIN_SRC cperl
+    #+BEGIN_SRC perl
 my $hoge = $fuga;
     #+END_SRC
 
@@ -41,7 +41,7 @@ my $hoge = $fuga;
     Perlのデータ構造を表すオブジェクトです。  
     以下のような変数ではない実効値を表現するために使われます。  
 
-    #+BEGIN_SRC cperl
+    #+BEGIN_SRC perl
 my $hoge = { key => "", value => undef, };
     #+END_SRC
 
@@ -60,7 +60,7 @@ my $hoge = { key => "", value => undef, };
 
     /tmp/test.plが以下の内容だった場合  
 
-    #+BEGIN_SRC cperl
+    #+BEGIN_SRC perl
 package Hoge::Fuga;
 
 my %bar;
