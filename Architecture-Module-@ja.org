@@ -53,7 +53,7 @@
 
     [[images/GetModule-ja.png]]
 
-    その他にも処理に応じて、get_methodと挙動の異なる以下のメソッドが用意されています。  
+    その他にも処理に応じて、get_moduleと挙動の異なる以下のメソッドが用意されています。  
 
     - load_module ... キャッシュのみ捜査する
     - get_project_module ... プロジェクトモジュールのみ捜査する
