@@ -24,7 +24,7 @@
     サーバにそのロケーション情報を通知しなければなりません。  
     ロケーション情報には、ファイルパス、モジュール名、メソッド名があります。  
     WorkServerは、この通知をトリガに、BuildWorkerやFindWorkerを起動します。  
-    これらの扱いについては、 [[ワーカープロセスの管理|Architecture-Task-@ja]] を参照して下さい。  
+    詳しくは、 [[ワーカープロセスの管理|Architecture-Task-@ja]] を参照して下さい。  
 
 *** BuildWorker
 
