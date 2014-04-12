@@ -2,10 +2,9 @@
 
 plsenseのアーキテクチャについて
 
-
 - [[ワークフロー|Architecture-WorkFlow-@ja]]
 - [[モジュールのビルド|Architecture-Build-@ja]]
 - [[ワーカープロセスの管理|Architecture-Task-@ja]]
 - [[モジュールオブジェクトの管理|Architecture-Module-@ja]]
-
+- [[ルート解決|Architecture-Resolve-@ja]]
 

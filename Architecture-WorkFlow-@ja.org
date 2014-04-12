@@ -24,6 +24,7 @@
     サーバにそのロケーション情報を通知しなければなりません。  
     ロケーション情報には、ファイルパス、モジュール名、メソッド名があります。  
     WorkServerは、この通知をトリガに、BuildWorkerやFindWorkerを起動します。  
+    これらの扱いについては、 [[ワーカープロセスの管理|Architecture-Task-@ja]] を参照して下さい。  
 
 *** BuildWorker
 
@@ -31,7 +32,7 @@
     
     - そのモジュール情報をMainServerに通知
     - 必要があれば、そのモジュールが参照しているモジュールのビルドをWorkServerに要求
-    - そのモジュールについてのルート解決をResolveServerに要求
+    - そのモジュールについての [[ルート解決|Architecture-Resolve-@ja]] をResolveServerに要求
 
 *** FindWorker
 

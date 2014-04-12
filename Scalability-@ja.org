@@ -7,6 +7,20 @@ plsenseには、 [[http://search.cpan.org/~simonw/Module-Pluggable-4.8/lib/Modul
 - [[*PPI::Documentの解析]]
 
 
-* PPI::Documentの解析
+*** PPI::Documentの解析
 
+    [[モジュールのビルド|Architecture-Build-@ja]] の「PPI::Documentの解析」処理において、
+    以下の2つの名前空間にあるプラグインを呼び出します。  
 
+    - PlSense::Plugin::PPIBuilder
+    - PlSense::Plugin::IncludeStmt
+
+    全体のフローとプラグインの関数が実行されるタイミングは以下のようになっています。  
+
+    [[images/BuildPPI-ja.png]]
+
+    - 「...または...実行」は、PPI::Statement::Variableの場合、variable_statementが実行されます。
+    - プラグインは各々、PlSense::Plugin::PPIBuilder/PlSense::Plugin::IncludeStmtを継承して下さい。
+    - デフォルトで幾つかプラグインが存在するので、それらを参考にして下さい。
+
+      
