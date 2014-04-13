@@ -43,5 +43,8 @@ plsenseに定義されたオブジェクトの主なメソッドを以下に示�
 
 *** PlSense::SubstituteKeeper
 
-    - =add_substitute= ...
-    - =add_unknown_argument= ... 
+    | メソッド | 説明 |
+    |----------+------|
+    | =add_substitute=         |  [[代入情報|Architecture-Resolve-@ja#代入情報とは]] を登録します。     |
+    | =add_unknown_argument= |  [[不明な引数|Architecture-Resolve-@ja#不明な引数]] を登録します。 |
+

@@ -4,7 +4,8 @@ plsenseのルート解決について
 
 *** ルート解決とは
 
-    代入情報を集約し、変数に代入されている値を特定するルートの生成を差します。  
+    代入情報を集約し、変数に代入されている値を特定するルートの生成、もしくは特定する処理自体、を差します。  
+    [[PlSense::AddressRouter|Architecture-API-@ja#PlSense::AddressRouter]] によって行われます。  
 
 *** 代入情報とは
 
@@ -14,7 +15,8 @@ plsenseのルート解決について
 my $hoge = $fuga;
     #+END_SRC
 
-    代入情報は [[プラグイン|Scalability-@ja#PPI::Documentの解析]] により追加することができます。  
+    代入情報は [[PlSense::SubstituteKeeper|Architecture-API-@ja#PlSense::SubstituteKeeper]] によって管理されます。  
+    [[プラグイン|Scalability-@ja#PPI::Documentの解析]] により追加することもできます。  
 
 *** ルートとは
 
@@ -34,7 +36,7 @@ my $hoge = $fuga;
     - 変数を表す際、メソッド名はメソッドに属す場合のみ指定されます。
     - メソッドの戻り値は、 =メソッド名= で表します。
     - メソッドの引数は、 =メソッド名[番号]= で表します。
-    - エンティティアドレスについては、[[*エンティティとは]] を参照して下さい。
+    - エンティティアドレスについては、 [[エンティティとは|Architecture-Resolve-@ja#エンティティとは]] を参照して下さい。
 
 *** エンティティとは
 
@@ -81,4 +83,20 @@ my $hoge = Hoge::Fuga->foo()->{key}[0]->get_hoge("fuga");
 # 左辺 : $main[/tmp/test.pl]::hoge
 # 右辺 : &Hoge::Fuga::foo.R.H:key.A.W:get_hoge
     #+END_SRC
+
+*** 不明な引数
+
+    インスタンスメソッドの引数は、そのメソッドがルート解決されるまでは、
+    どのメソッドに対する引数なのかわかりません。  
+
+    #+BEGIN_SRC perl
+package Hoge::Fuga;
+my ($hoge, $fuga);
+$hoge->do_something($fuga);
+# 左辺 : do_somethingメソッドの引数だが、何のモジュールのdo_somethingメソッドか不明
+# 右辺 : $Hoge::Fuga::fuga
+    #+END_SRC
+
+    この情報も、代入情報として [[PlSense::SubstituteKeeper|Architecture-API-@ja#PlSense::SubstituteKeeper]] で管理されますが、
+    登録するためのメソッドが異なります。  
 
