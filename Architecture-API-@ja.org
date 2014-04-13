@@ -4,57 +4,58 @@ plsenseの各オブジェクトのAPIについて
 
 plsenseに定義されたオブジェクトの主なメソッドを以下に示します。  
 
-*** PlSense::Builtin
+* PlSense::Builtin
 
-    | exist_variable / exist_method | 関数/変数の存在有無 |
-    | get_variable / get_method | 関数/変数オブジェクト取得 |
-    | keys_variable / keys_method | 全関数/変数名取得 |
+  | exist_variable / exist_method | 関数/変数の存在有無 |
+  | get_variable / get_method | 関数/変数オブジェクト取得 |
+  | keys_variable / keys_method | 全関数/変数名取得 |
 
-*** PlSense::ModuleKeeper
+* PlSense::ModuleKeeper
 
-    | メソッド | 説明 |
-    |----------+------|
-    | get_module | [[モジュールの取得|Architecture-Module-@ja#モジュールの取得]] のフローに従って、モジュールオブジェクトを取得する |
-    | load_module | 上記フローのキャッシュのみ捜査する |
-    | get_project_module | 上記フローのプロジェクトモジュールのみ捜査する |
-    | get_installed_module | 上記フローのインストールモジュールのみ捜査する |
-    | get_module_with_best_effort | ハッシュから取得できても、そのモジュールがビルド済みでなかったら、キャッシュを捜査する |
-    | store_module | モジュールオブジェクトをキャッシュに保存する |
+  | get_module | [[モジュールの取得|Architecture-Module-@ja#モジュールの取得]] のフローに従って、モジュールオブジェクトを取得する |
+  | load_module | 上記フローのキャッシュのみ捜査する |
+  | get_project_module | 上記フローのプロジェクトモジュールのみ捜査する |
+  | get_installed_module | 上記フローのインストールモジュールのみ捜査する |
+  | get_module_with_best_effort | ハッシュから取得できても、そのモジュールがビルド済みでなかったら、キャッシュを捜査する |
+  | store_module | モジュールオブジェクトをキャッシュに保存する |
 
-*** PlSense::Symbol::Modul
+* PlSense::Symbol::Modul
 
-    | メソッド | 説明 |
-    |----------+------|
-    | get_own_methods | 自身の名前空間に実際に定義されているメソッドを返す |
-    | get_instance_methods | 自身がインスタンスとして使われている時、引数で指定されたモジュール内で使用できるメソッドを返す |
-    | get_any_methods | 自身からアクセスできる全メソッドを返す |
-    | get_any_original_methods | =get_any_methods= において、インポートされたメソッドでなく、オリジナルのメソッドを返す |
+  | get_own_methods | 自身の名前空間に実際に定義されているメソッドを返す |
+  | get_instance_methods | 自身がインスタンスとして使われている時、引数で指定されたモジュール内で使用できるメソッドを返す |
+  | get_any_methods | 自身からアクセスできる全メソッドを返す |
+  | get_any_original_methods | =get_any_methods= において、インポートされたメソッドでなく、オリジナルのメソッドを返す |
 
-    上記のメソッドは、デフォルトでメソッドオブジェクトを返しますが、引数指定により、メソッド名を返すようにもできます。  
+  上記のメソッドは、デフォルトでメソッドオブジェクトを返しますが、引数指定により、メソッド名を返すようにもできます。  
 
-    | メソッド | 説明 |
-    |----------+------|
-    | get_any_method | =get_any_methods= から引数指定したメソッドだけ返す |
-    | get_any_original_method | =get_any_original_methods= から引数指定したメソッドだけ返す |
+  | get_any_method | =get_any_methods= から引数指定したメソッドだけ返す |
+  | get_any_original_method | =get_any_original_methods= から引数指定したメソッドだけ返す |
 
-*** PlSense::AddressRouter
+* PlSense::AddressRouter
 
-    | メソッド | 説明 |
-    |----------+------|
-    | resolve_address | 指定した [[アドレス|Architecture-Resolve-@ja#アドレスとは]] からルート解決された、 [[エンティティ|Architecture-Resolve-@ja#エンティティとは]] を返す |
-    | resolve_anything | 指定したアドレスからルート解決された、アドレス/エンティティをリストで返す |
+  | resolve_address | 指定した [[アドレス|Architecture-Resolve-@ja#アドレスとは]] からルート解決された、 [[エンティティ|Architecture-Resolve-@ja#エンティティとは]] を返す |
+  | resolve_anything | 指定したアドレスからルート解決された、アドレス/エンティティをリストで返す |
 
-*** PlSense::AddressFinder
+* PlSense::AddressFinder
 
-    | メソッド | 説明 |
-    |----------+------|
-    | find_address | 渡されたPPI::Tokenのリストから見つかったアドレスを返す |
-    | find_address_or_entity | 渡されたPPI::Tokenのリストから見つかったアドレス/エンティティを返す |
+  | find_address | 渡されたPPI::Tokenのリストから見つかった [[アドレス|Architecture-Resolve-@ja#アドレスとは]] を返す |
+  | find_address_or_entity | 渡されたPPI::Tokenのリストから見つかったアドレス/ [[エンティティ|Architecture-Resolve-@ja#エンティティとは]] を返す |
 
-*** PlSense::SubstituteKeeper
+* PlSense::SubstituteKeeper
 
-    | メソッド | 説明 |
-    |----------+------|
-    | add_substitute | [[代入情報|Architecture-Resolve-@ja#代入情報とは]] を登録する。 第1引数は左辺の [[アドレス |Architecture-Resolve-@ja#アドレスとは]] 、第2引数は右辺の アドレス / [[エンティティ |Architecture-Resolve-@ja#エンティティとは]]
-    | add_unknown_argument | [[不明な引数|Architecture-Resolve-@ja#不明な引数]] を登録する。 
+**** add_substitute
+
+     [[代入情報|Architecture-Resolve-@ja#代入情報とは]] を登録する。
+     
+     - 第1引数 : 左辺の [[アドレス|Architecture-Resolve-@ja#アドレスとは]]
+     - 第2引数 : 右辺のアドレス/ [[エンティティ|Architecture-Resolve-@ja#エンティティとは]]
+     - 第3引数 : 優先的に追加するかどうか(デフォルトは追加しない)
+
+**** add_unknown_argument
+
+     [[不明な引数|Architecture-Resolve-@ja#不明な引数]] を登録する。  
+     
+     - 第1引数 : 左辺の不明なメソッドのアドレス
+     - 第2引数 : 引数の番号
+     - 第3引数 : 右辺のアドレス/エンティティ
 
