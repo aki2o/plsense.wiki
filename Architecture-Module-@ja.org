@@ -5,8 +5,8 @@ plsenseのモジュールオブジェクトの管理について
 - モジュールオブジェクトとは、 [[PlSense::Symbol::Module|Architecture-API-@ja#PlSense::Symbol::Module]] オブジェクトを差します
 - 以降、モジュールオブジェクトをモジュールと表記します
 
-*** モジュールの構造
-    
+* モジュールの構造
+  
 **** モジュール名/ファイルパス/プロジェクト名
 
      モジュールは、この3つの属性により特定されます。  
@@ -39,34 +39,34 @@ plsenseのモジュールオブジェクトの管理について
      モジュールは、自身に定義されたメソッド/変数のオブジェクトを保持します。  
      memberとは、メソッド配下で宣言された変数以外の変数を差します。  
 
-*** モジュールの生成
+* モジュールの生成
 
-    - インストールモジュール(@INC配下のモジュール) ... FindWorker
-    - プロジェクトモジュール(プロジェクト設定lib-path配下のモジュール) ... FindWorker
-    - その他のモジュール ... BuildWorker
+  - インストールモジュール(@INC配下のモジュール) ... FindWorker
+  - プロジェクトモジュール(プロジェクト設定lib-path配下のモジュール) ... FindWorker
+  - その他のモジュール ... BuildWorker
 
-    その他のモジュールはプロジェクトモジュールとなります。
+  その他のモジュールはプロジェクトモジュールとなります。
 
-*** モジュールの取得
+* モジュールの取得
 
-    モジュールは、 [[PlSense::ModuleKeeper|Architecture-API-@ja#PlSense::ModuleKeeper]] によって管理されます。  
-    モジュール取得の主なメソッド、 =get_module= は以下のフローで最初に見つかったモジュールを返します。  
+  モジュールは、 [[PlSense::ModuleKeeper|Architecture-API-@ja#PlSense::ModuleKeeper]] によって管理されます。  
+  モジュール取得の主なメソッド、 =get_module= は以下のフローで最初に見つかったモジュールを返します。  
 
-    [[images/GetModule-ja.png]]
+  [[images/GetModule-ja.png]]
 
-*** モジュールの保存/復元
+* モジュールの保存/復元
 
-    モジュールは、BuildWorker/FindWorkerで生成、BuildWorkerで更新、その他のプロセスで利用、
-    という感じで、キャッシュから復元、キャッシュへ保存、という処理が各プロセスで行われます。  
+  モジュールは、BuildWorker/FindWorkerで生成、BuildWorkerで更新、その他のプロセスで利用、
+  という感じで、キャッシュから復元、キャッシュへ保存、という処理が各プロセスで行われます。  
 
-    モジュールは、他のモジュールへの参照を保持することで、モジュールを使う側に
-    適切な情報を提供できるようにしていますが、モジュールをキャッシュへ保存する際、
-    参照先のモジュールは各々、別のデータとして保存されてしまいます。  
-    そのため、そのまま復元すると、以下のように参照関係が正しく復元されません。  
+  モジュールは、他のモジュールへの参照を保持することで、モジュールを使う側に
+  適切な情報を提供できるようにしていますが、モジュールをキャッシュへ保存する際、
+  参照先のモジュールは各々、別のデータとして保存されてしまいます。  
+  そのため、そのまま復元すると、以下のように参照関係が正しく復元されません。  
 
-    [[images/CacheModule1.png]]
+  [[images/CacheModule1.png]]
 
-    これを回避するため、 [[PlSense::ModuleKeeper|Architecture-API-@ja#PlSense::ModuleKeeper]] の =store_module= / =load_module= では以下の処理を行なっています。  
+  これを回避するため、 [[PlSense::ModuleKeeper|Architecture-API-@ja#PlSense::ModuleKeeper]] の =store_module= / =load_module= では以下の処理を行なっています。  
 
 **** store_module
 
@@ -74,6 +74,6 @@ plsenseのモジュールオブジェクトの管理について
      
 **** load_module
 
-     復元したモジュールが保持している他モジュールは、それをキーに [[*モジュールの取得]] を行い、
+     復元したモジュールが保持している他モジュールは、それをキーに [[モジュールの取得|Architecture-Module-@ja#モジュールの取得]] を行い、
      取得されたモジュールを参照し直す。  
 

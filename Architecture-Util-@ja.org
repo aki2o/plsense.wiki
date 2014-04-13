@@ -5,9 +5,9 @@ plsenseのユーティリティ関数の利用について
 プログラム全体から利用される機能は、各プロセスのルートで生成/設定され、
 各プログラムでは、必要になった時に関数をインポートして、その機能を利用します。  
 
-*** PlSense::Util
+* PlSense::Util
 
-    =use PlSense::Util= で、以下の関数がインポートされます。  
+  =use PlSense::Util= で、以下の関数がインポートされます。  
 
 **** builtin
 
@@ -34,9 +34,9 @@ plsenseのユーティリティ関数の利用について
      [[PlSense::SubstituteKeeper|Architecture-API-@ja#PlSense::SubstituteKeeper]] オブジェクトを返します。  
      [[代入情報|Architecture-Resolve-@ja#代入情報とは]] の登録に使います。  
      
-*** PlSense::Configure
+* PlSense::Configure
 
-    =use PlSense::Configure= で、以下の関数がインポートされます。  
+  =use PlSense::Configure= で、以下の関数がインポートされます。  
 
 **** get_config
 
@@ -49,9 +49,9 @@ plsenseのユーティリティ関数の利用について
 
      設定項目名を引数に、そのデフォルト設定値を返します。  
 
-*** PlSense::Logger
+* PlSense::Logger
 
-    =use PlSense::Logger= で、以下の関数がインポートされます。  
+  =use PlSense::Logger= で、以下の関数がインポートされます。  
 
 **** logger
 
