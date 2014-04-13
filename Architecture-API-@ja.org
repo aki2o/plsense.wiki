@@ -43,20 +43,21 @@ plsenseに定義されたオブジェクトの主なメソッドを以下に示�
 
     | メソッド | 説明 |
     |----------+------|
-    | resolve_address | 指定した [[アドレス|Architecture-Resolve-@ja#アドレスとは]] からルート解決された、 [[エンティティ|Architecture-Resolve-@ja#エンティティとは]] を返します  |
-    | resolve_anything | 指定したアドレスからルート解決された、アドレス/エンティティをリストで返します |
+    | resolve_address | 指定した [[アドレス|Architecture-Resolve-@ja#アドレスとは]] からルート解決された、 [[エンティティ|Architecture-Resolve-@ja#エンティティとは]] を返す |
+    | resolve_anything | 指定したアドレスからルート解決された、アドレス/エンティティをリストで返す |
 
 *** PlSense::AddressFinder
 
     | メソッド | 説明 |
     |----------+------|
-    | find_address |
-    | find_address_or_entity |
+    | find_address | 渡されたPPI::Tokenのリストから見つかったアドレスを返す |
+    | find_address_or_entity | 渡されたPPI::Tokenのリストから見つかったアドレス/エンティティを返す |
 
 *** PlSense::SubstituteKeeper
 
     | メソッド | 説明 |
     |----------+------|
-    | add_substitute | [[代入情報|Architecture-Resolve-@ja#代入情報とは]] を登録します |
+    | add_substitute | [[代入情報|Architecture-Resolve-@ja#代入情報とは]] を登録します
+                       第1引数は左辺の [[アドレス |Architecture-Resolve-@ja#アドレスとは]] 、第2引数は右辺の アドレス / [[エンティティ |Architecture-Resolve-@ja#エンティティとは]] |
     | add_unknown_argument | [[不明な引数|Architecture-Resolve-@ja#不明な引数]] を登録します |
 
