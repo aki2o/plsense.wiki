@@ -57,7 +57,7 @@ plsenseに定義されたオブジェクトの主なメソッドを以下に示�
 
     | メソッド | 説明 |
     |----------+------|
-    | add_substitute | [[代入情報|Architecture-Resolve-@ja#代入情報とは]] を登録します
-                       第1引数は左辺の [[アドレス |Architecture-Resolve-@ja#アドレスとは]] 、第2引数は右辺の アドレス / [[エンティティ |Architecture-Resolve-@ja#エンティティとは]] |
+    | add_substitute | [[代入情報|Architecture-Resolve-@ja#代入情報とは]] を登録します |
+    |                | 第1引数は左辺の [[アドレス |Architecture-Resolve-@ja#アドレスとは]] 、第2引数は右辺の アドレス / [[エンティティ |Architecture-Resolve-@ja#エンティティとは]] |
     | add_unknown_argument | [[不明な引数|Architecture-Resolve-@ja#不明な引数]] を登録します |
 
