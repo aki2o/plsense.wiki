@@ -1,7 +1,8 @@
 #+OPTIONS: toc:nil
 
-モジュールオブジェクトの管理について  
+plsenseのモジュールオブジェクトの管理について  
 
+- モジュールオブジェクトとは、 [[PlSense::Symbol::Module|Architecture-API-@ja#PlSense::Symbol::Module]] オブジェクトを差します
 - 以降、モジュールオブジェクトをモジュールと表記します
 
 *** モジュールの構造
@@ -48,18 +49,11 @@
 
 *** モジュールの取得
 
-    モジュールは、PlSense::ModuleKeeperによって管理されます。  
-    モジュール取得のために、get_moduleメソッドが用意されており、それは以下のフローでモジュールを返します。  
+    モジュールは、 [[PlSense::ModuleKeeper|Architecture-API-@ja#PlSense::ModuleKeeper]] によって管理されます。  
+    モジュール取得の主なメソッド、 =get_module= は以下のフローで最初に見つかったモジュールを返します。  
 
     [[images/GetModule-ja.png]]
 
-    その他にも処理に応じて、get_moduleと挙動の異なる以下のメソッドが用意されています。  
-
-    - load_module ... キャッシュのみ捜査する
-    - get_project_module ... プロジェクトモジュールのみ捜査する
-    - get_installed_module ... インストールモジュールのみ捜査する
-    - get_module_with_best_effort ... ハッシュから取得できても、そのモジュールがビルド済みでなかったら、キャッシュを捜査する
-    
 *** モジュールの保存/復元
 
     モジュールは、BuildWorker/FindWorkerで生成、BuildWorkerで更新、その他のプロセスで利用、
@@ -72,7 +66,7 @@
 
     [[images/CacheModule1.png]]
 
-    これを回避するため、PlSense::ModuleKeeperのstore_module/load_moduleでは以下の処理を行なっています。  
+    これを回避するため、 [[PlSense::ModuleKeeper|Architecture-API-@ja#PlSense::ModuleKeeper]] の =store_module= / =load_module= では以下の処理を行なっています。  
 
 **** store_module
 

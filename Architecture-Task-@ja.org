@@ -1,6 +1,6 @@
 #+OPTIONS: toc:nil
 
-ワーカープロセスの管理について  
+plsenseのワーカープロセスの管理について  
 
 ワーカープロセスとは、BuildWorker/FindWorkerのプロセスを差します。  
 WorkServerは、クライアントから以下の発生の通知を受けることで、ワーカープロセスを生成します。  

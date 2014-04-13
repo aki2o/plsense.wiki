@@ -1,6 +1,6 @@
 #+OPTIONS: toc:nil
 
-全体のワークフローについて  
+plsenseの全体のワークフローについて  
 
 [[images/WorkFlow.png]]
 
