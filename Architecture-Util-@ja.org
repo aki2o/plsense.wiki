@@ -58,5 +58,5 @@ plsenseのユーティリティ関数の利用について
 
 **** logger
 
-     Log::Handlerオブジェクトを返します。  
+     [[http://search.cpan.org/~bloonix/Log-Handler/lib/Log/Handler.pm][Log::Handler]] オブジェクトを返します。  
 

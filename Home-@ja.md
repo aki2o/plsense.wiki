@@ -3,7 +3,7 @@
 
 ## 目次
 
-* [[全般的な動作設定|Config-@ja]]
+* [[動作設定|Config-@ja]]
 * [[プロジェクト固有のライブラリを参照するファイルを扱う|Library-@ja]]
 * [[消費リソース|Resource-@ja]]
 * [[型推論の仕様|TypeInference-@ja]]
