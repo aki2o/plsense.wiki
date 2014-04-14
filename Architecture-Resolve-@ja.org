@@ -2,10 +2,24 @@
 
 plsenseのルート解決について  
 
+- [[ルート解決とは|Architecture-Resolve-@ja#ルート解決とは]]
+- [[代入情報とは|Architecture-Resolve-@ja#代入情報とは]]
+- [[ルートとは|Architecture-Resolve-@ja#ルートとは]]
+- [[アドレスとは|Architecture-Resolve-@ja#アドレスとは]]
+- [[エンティティとは|Architecture-Resolve-@ja#エンティティとは]]
+- [[アドレス例|Architecture-Resolve-@ja#アドレス例]]
+- [[不明な引数|Architecture-Resolve-@ja#不明な引数]]
+- [[代入情報/ルートの生成/利用|Architecture-Resolve-@ja#代入情報/ルートの生成/利用]]
+- [[ルートのデータ構造|Architecture-Resolve-@ja#ルートのデータ構造]]
+
+-----
+
+
 * ルート解決とは
 
   代入情報を集約し、変数に代入されている値を特定するルートの生成、もしくは特定する処理自体を差します。  
   [[PlSense::AddressRouter|Architecture-API-@ja#PlSense::AddressRouter]] によって行われます。  
+
 
 * 代入情報とは
 
@@ -19,10 +33,12 @@ my $hoge = $fuga;
     代入情報は [[PlSense::SubstituteKeeper|Architecture-API-@ja#PlSense::SubstituteKeeper]] によって管理されます。  
     [[プラグイン|Scalability-@ja#PPI::Documentの解析]] により追加することもできます。  
 
+
 * ルートとは
 
   全ての代入情報の中で、変数の値の特定に至った一連の代入情報です。  
   つまり、代入情報の中から、使えるものがルートとして扱われるようになります。  
+
 
 * アドレスとは
 
@@ -38,6 +54,7 @@ my $hoge = $fuga;
   - メソッドの引数は、 =メソッド名[番号]= で表します。
   - エンティティアドレスについては、 [[エンティティとは|Architecture-Resolve-@ja#エンティティとは]] を参照して下さい。
   - アドレス/エンティティの取得は、 [[PlSense::AddressFinder|Architecture-API-@ja#PlSense::AddressFinder]] で可能です。
+
 
 * エンティティとは
 
@@ -67,6 +84,7 @@ my $hoge = { key => "", value => undef, };
     | リファレンスの実体 | =R= |
     | インスタンスのメソッド | =W:メソッド名= |
 
+
 * アドレス例
 
     /tmp/test.plが以下の内容だった場合  
@@ -93,6 +111,7 @@ my $hoge = Hoge::Fuga->foo()->{key}[0]->get_hoge("fuga");
 # 右辺 : &Hoge::Fuga::foo.R.H:key.A.W:get_hoge
     #+END_SRC
 
+
 * 不明な引数
 
     インスタンスメソッドの引数は、そのメソッドがルート解決されるまでは、
@@ -108,6 +127,7 @@ $hoge->do_something($fuga);
 
     この情報も、代入情報として [[PlSense::SubstituteKeeper|Architecture-API-@ja#PlSense::SubstituteKeeper]] で管理されますが、
     登録するためのメソッドが異なります。  
+
 
 * 代入情報/ルートの生成/利用
 
@@ -133,6 +153,7 @@ $hoge->do_something($fuga);
     各モジュール毎のキャッシュを一つずつロードしルート解決し直す必要があります。  
     つまり、処理対象のプロジェクトが頻繁に切り替わることがあると、パフォーマンスの低下を招くかも知れません。  
 
+
 * ルートのデータ構造
 
   ルートは、クライアントからの要求に対して迅速に返答することを第一に考え、
@@ -149,7 +170,7 @@ $hoge->do_something($fuga);
 
   上記は簡潔な説明ですが、このように単一のハッシュを用いて実現しており、
   登録できるルート数(ハッシュの要素数)には、実質上限があると思って下さい。  
-  簡単なテストでは、ハッシュの要素数が多くなると、ある時点(10000000とか)から
+  簡単なテストでは、ハッシュの要素数が多くなると、ある時点(5000000とか)から
   パフォーマンス低下や、使用メモリ上昇がみられました。  
 
   ちなみに、plsenseのプロジェクトで、モジュール数：約230、ルート数：約5000でした。

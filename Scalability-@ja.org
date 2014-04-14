@@ -6,8 +6,10 @@ plsenseには、 [[http://search.cpan.org/~simonw/Module-Pluggable-4.8/lib/Modul
 
 -  [[PPI::Documentの解析|Scalability-@ja#PPI::Documentの解析]]
 -  [[アドレスの検索|Scalability-@ja#アドレスの検索]]
+-  [[コード補完|Scalability-@ja#コード補完]]
 
----
+-----
+
 
 * PPI::Documentの解析
 
@@ -45,11 +47,11 @@ grep { $_->get_name eq 'main' } @Hoge::Fuga::all_modules;
     #+END_SRC
 
     =grep= というメソッド名を得た後、 =PlSense::Plugin::AddressFinder::Builtin::Grep::find_address= を呼び出し、その戻り値を使用します。  
-    上記の場合、 =@Hoge::Fuga::all_modules.A= というアドレスが得られます。  
+    上記の場合、 =@Hoge::Fuga::all_modules= というアドレスが得られます。  
 
 *** 実装
 
-    プラグインは、その対象のメソッドに応じて、以下のように実装します。  
+    プラグインは、その対象のメソッドに応じて、以下のように実装して下さい。  
 
     - 以下の名前空間に配置
     - 名前空間と同名のモジュールを継承
@@ -60,10 +62,36 @@ grep { $_->get_name eq 'main' } @Hoge::Fuga::all_modules;
     | PlSense::Plugin::AddressFinder::Builtin | 組み込み関数       | get_builtin_name           |
     | PlSense::Plugin::AddressFinder::Ext     | 組み込みでない関数 | get_method_name            |
 
-    また、適切に以下のメソッドを実装します。  
+    また、適切に以下のメソッドを実装して下さい。  
 
     | find_address           | 受け取ったPPI::Tokenのリストからアドレスを返す              |
     | find_address_or_entity | 受け取ったPPI::Tokenのリストからアドレス/エンティティを返す |
 
     - デフォルトで幾つかプラグインが存在するので、それらを参考にして下さい。
+
+
+* コード補完
+
+  [[assist|Usage-@ja#assist]] コマンドで要求されるコード補完の結果は、 =PlSense::Plugin::CodeAssistant= 配下の
+  プラグインによって提供されます。  
+  プラグインは、上記名前空間と同名のモジュールを継承し、必要に応じて以下のメソッドを実装して下さい。  
+
+  | is_valid_context      | 与えられたPerlコード/PPI::Tokenを検査し、補完候補を提供できるコンテキストならば真を返す           |
+  | is_only_valid_context | 与えられたPerlコード/PPI::Tokenを検査し、自身だけが補完候補を提供すべきコンテキストならば真を返す |
+
+  また、上記メソッドが真を返す場合、上記メソッド内で以下のメソッドを適切に実行する必要があります。  
+
+*** set_input
+
+    ユーザが入力中と思われる文字列を設定する。  
+    登録された補完候補の中で、設定された文字列に前方一致する補完候補のみがクライアントに提供されます。  
+    
+*** push_candidate
+
+    提供する補完候補の登録を行う。  
+    各補完候補毎に実行する。  
+    第1引数に、補完候補の文字列を指定する。  
+    補完候補に対応する =PlSense::Symbol= オブジェクトがある場合は、第2引数にそれを指定する。  
+    このオブジェクトは、 [[assisthelp|Usage-@ja#assisthelp]] で利用される。  
+
 

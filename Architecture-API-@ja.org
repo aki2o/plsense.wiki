@@ -4,11 +4,13 @@ plsenseの各オブジェクトのAPIについて
 
 plsenseに定義されたオブジェクトの主なメソッドを以下に示します。  
 
+
 * PlSense::Builtin
 
   | exist_variable / exist_method | 関数/変数の存在有無 |
   | get_variable / get_method | 関数/変数オブジェクト取得 |
   | keys_variable / keys_method | 全関数/変数名取得 |
+
 
 * PlSense::ModuleKeeper
 
@@ -18,6 +20,7 @@ plsenseに定義されたオブジェクトの主なメソッドを以下に示�
   | get_installed_module | 上記フローのインストールモジュールのみ捜査する |
   | get_module_with_best_effort | ハッシュから取得できても、そのモジュールがビルド済みでなかったら、キャッシュを捜査する |
   | store_module | モジュールオブジェクトをキャッシュに保存する |
+
 
 * PlSense::Symbol::Modul
 
@@ -31,15 +34,18 @@ plsenseに定義されたオブジェクトの主なメソッドを以下に示�
   | get_any_method | =get_any_methods= から引数指定したメソッドだけ返す |
   | get_any_original_method | =get_any_original_methods= から引数指定したメソッドだけ返す |
 
+
 * PlSense::AddressRouter
 
   | resolve_address | 指定した [[アドレス|Architecture-Resolve-@ja#アドレスとは]] からルート解決された、 [[エンティティ|Architecture-Resolve-@ja#エンティティとは]] を返す |
   | resolve_anything | 指定したアドレスからルート解決された、アドレス/エンティティをリストで返す |
 
+
 * PlSense::AddressFinder
 
   | find_address | 渡されたPPI::Tokenのリストから見つかった [[アドレス|Architecture-Resolve-@ja#アドレスとは]] を返す |
   | find_address_or_entity | 渡されたPPI::Tokenのリストから見つかったアドレス/ [[エンティティ|Architecture-Resolve-@ja#エンティティとは]] を返す |
+
 
 * PlSense::SubstituteKeeper
 
