@@ -5,7 +5,9 @@ plsenseの拡張性について
 plsenseには、 [[http://search.cpan.org/~simonw/Module-Pluggable-4.8/lib/Module/Pluggable.pm][Module::Pluggable]] が使用されており、以下の処理を拡張することができます。  
 
 -  [[PPI::Documentの解析|Scalability-@ja#PPI::Documentの解析]]
+-  [[アドレスの検索|Scalability-@ja#アドレスの検索]]
 
+---
 
 * PPI::Documentの解析
 
@@ -24,7 +26,44 @@ plsenseには、 [[http://search.cpan.org/~simonw/Module-Pluggable-4.8/lib/Modul
   - デフォルトで幾つかプラグインが存在するので、それらを参考にして下さい。
 
     
-* PPI::Tokenからのアドレスの検索
+* アドレスの検索
 
-  [[PlSense::AddressFinder|Architecture-API-@ja#PlSense::AddressFinder]] でPPI::Tokenからアドレスを検索する際、
-  
+  [[PlSense::AddressFinder|Architecture-API-@ja#PlSense::AddressFinder]] による
+  PPI::Tokenから [[アドレス|Architecture-Resolve-@ja#アドレスとは]] / [[エンティティ|Architecture-Resolve-@ja#エンティティとは]] を抽出する処理で、
+  単一のメソッド呼び出しが見つかった時、そのメソッド名に対応するプラグインを
+  以下の名前空間から探し、見つかれば、以降の抽出処理をそれに委譲します。  
+
+  - PlSense::Plugin::AddressFinder::Builtin
+  - PlSense::Plugin::AddressFinder::Ext
+
+*** 例
+
+    以下のコードから得られたPPI::Tokenに対して =find_address= が実行されると、
+
+    #+BEGIN_SRC perl
+grep { $_->get_name eq 'main' } @Hoge::Fuga::all_modules;
+    #+END_SRC
+
+    =grep= というメソッド名を得た後、 =PlSense::Plugin::AddressFinder::Builtin::Grep::find_address= を呼び出し、その戻り値を使用します。  
+    上記の場合、 =@Hoge::Fuga::all_modules.A= というアドレスが得られます。  
+
+*** 実装
+
+    プラグインは、その対象のメソッドに応じて、以下のように実装します。  
+
+    - 以下の名前空間に配置
+    - 名前空間と同名のモジュールを継承
+    - 自身の扱うメソッド名を、以下のメソッドで返す
+
+    | 名前空間                                | 対象               | 自メソッド名を返すメソッド |
+    |-----------------------------------------+--------------------+----------------------------|
+    | PlSense::Plugin::AddressFinder::Builtin | 組み込み関数       | get_builtin_name           |
+    | PlSense::Plugin::AddressFinder::Ext     | 組み込みでない関数 | get_method_name            |
+
+    また、適切に以下のメソッドを実装します。  
+
+    | find_address           | 受け取ったPPI::Tokenのリストからアドレスを返す              |
+    | find_address_or_entity | 受け取ったPPI::Tokenのリストからアドレス/エンティティを返す |
+
+    - デフォルトで幾つかプラグインが存在するので、それらを参考にして下さい。
+
