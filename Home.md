@@ -7,7 +7,7 @@ This is a top page of Wiki about [plsense](https://github.com/aki2o/plsense).
 
 ## Table of Contents
 
-* [[Genaral configuration|Config]]
+* [[Configuration|Config]]
 * [[For using file refers project library|Library]]
 * [[Resouce consumption|Resource]]
 * [[Type inference specification|TypeInference]]
