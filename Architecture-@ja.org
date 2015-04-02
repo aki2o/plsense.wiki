@@ -1,11 +1,12 @@
 #+OPTIONS: toc:nil
 
-のアーキテクチャについて
+plsenseのアーキテクチャについて
 
-- [[ワークフロー|Architecture-WorkFlow]]
-- [[モジュールのビルド|Architecture-Build]]
-- [[ワーカープロセスの管理|Architecture-Task]]
-- [[モジュールオブジェクトの管理|Architecture-Module]]
-- [[ルート解決|Architecture-Resolve]]
-- [[ユーティリティ|Architecture-Util]]
-- [[各オブジェクトのAPI|Architecture-API]]
+- [[ワークフロー|Architecture-WorkFlow-@ja]]
+- [[モジュールのビルド|Architecture-Build-@ja]]
+- [[ワーカープロセスの管理|Architecture-Task-@ja]]
+- [[モジュールオブジェクトの管理|Architecture-Module-@ja]]
+- [[ルート解決|Architecture-Resolve-@ja]]
+- [[ユーティリティ|Architecture-Util-@ja]]
+- [[各オブジェクトのAPI|Architecture-API-@ja]]
+
